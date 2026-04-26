@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Allos · Flywheel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FDFBF7;
+    --cream-2: #F5F0E8;
+    --sand: #E8E2D7;
+    --sand-2: #F0EBE3;
+    --line: #c4baa8;
+    --ink: #2D2D2D;
+    --ink-soft: #5C5C5C;
+    --muted: #a89e8c;
+
+    --green-900: #14564E;
+    --green-800: #1A7A6D;
+    --green-700: #247F73;
+    --green-600: #2E9E8F;
+    --green-50:  #e0f5f1;
+
+    --terra: #B85A40;
+    --terra-soft: #E07A5F;
+
+    --p-alunos: #247F73;
+    --p-associados: #1A7A6D;
+    --p-pacientes: #B85A40;
+    --p-divulgadores: #5C8A82;
+
+    --serif: "DM Serif Display", "Cormorant Garamond", Georgia, serif;
+    --sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; line-height: 1.15; }
+  em { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 500; }
+
+  /* ─── HERO ─── */
+  .hero {
+    text-align: center;
+    padding: 70px 24px 30px;
+    position: relative;
+  }
+  .hero .eyebrow {
+    text-transform: uppercase; letter-spacing: 0.32em; font-size: 11px;
+    color: var(--green-800); font-weight: 500;
+  }
+  .hero h1 {
+    font-size: clamp(40px, 6vw, 72px);
+    margin: 14px 0 8px;
+    color: var(--green-900);
+  }
+  .hero h1 .accent { color: var(--terra); font-style: italic; }
+  .hero .lede {
+    max-width: 680px; margin: 18px auto 0;
+    color: var(--ink-soft); font-size: 17px;
+  }
+  .hero .ornament {
+    width: 56px; height: 1px; background: var(--line);
+    margin: 28px auto 0;
+  }
+
+  /* ─── CONTEXT ─── */
+  .context {
+    max-width: 980px; margin: 0 auto; padding: 30px 24px 10px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  }
+  .context .card {
+    background: var(--sand-2);
+    border: 1px solid var(--sand);
+    border-radius: 4px;
+    padding: 22px 24px;
+  }
+  .context h3 { font-size: 22px; margin: 0 0 8px; color: var(--green-900); }
+  .context p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+  @media (max-width: 720px) { .context { grid-template-columns: 1fr; } }
+
+  /* ─── SECTION HEADER ─── */
+  .section-head {
+    text-align: center;
+    max-width: 720px; margin: 70px auto 0; padding: 0 24px;
+  }
+  .section-head .eyebrow {
+    text-transform: uppercase; letter-spacing: 0.3em; font-size: 11px;
+    color: var(--green-700); font-weight: 500;
+  }
+  .section-head h2 {
+    font-size: clamp(30px, 4vw, 44px); margin: 12px 0 10px;
+    color: var(--green-900);
+  }
+  .section-head p { color: var(--ink-soft); }
+
+  /* ─── FLYWHEEL ─── */
+  .stage {
+    display: flex; justify-content: center; align-items: center;
+    padding: 30px 16px 0;
+  }
+  .wheel-wrap {
+    position: relative;
+    width: min(820px, 96vw);
+    aspect-ratio: 1 / 1;
+  }
+  svg.wheel { width: 100%; height: 100%; display: block; overflow: visible; }
+  .rotor { transform-origin: 50% 50%; }
+  .rotor.spin { animation: spin 90s linear infinite; }
+  .rotor-out { transform-origin: 50% 50%; }
+  .rotor-out.spin { animation: spin-rev 140s linear infinite; }
+  @keyframes spin     { to { transform: rotate(360deg); } }
+  @keyframes spin-rev { to { transform: rotate(-360deg); } }
+
+  .pillar { cursor: pointer; transition: filter .3s ease; }
+  .pillar:hover { filter: brightness(0.95); }
+  .orbit-link { cursor: pointer; transition: filter .3s ease; }
+  .orbit-link:hover circle { fill: #E8E2D7; stroke: #1A7A6D; }
+  .pillar.active circle.bg { stroke-width: 2.5; }
+
+  .pillar-label {
+    font-family: var(--serif);
+    fill: var(--cream);
+    font-size: 24px;
+    text-anchor: middle;
+    pointer-events: none;
+  }
+  .pillar-sub {
+    font-family: var(--sans);
+    fill: rgba(255,255,255,0.85);
+    font-size: 11px;
+    text-anchor: middle;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+  .adj-label {
+    font-family: var(--sans);
+    fill: var(--green-900);
+    font-size: 12px;
+    font-weight: 500;
+    text-anchor: middle;
+    letter-spacing: 0.04em;
+  }
+  .adj-sub {
+    font-family: var(--sans);
+    fill: var(--muted);
+    font-size: 9.5px;
+    text-anchor: middle;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .ring-label {
+    font-family: var(--serif); font-style: italic;
+    fill: var(--muted); font-size: 12px; letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+
+  .controls {
+    display: flex; gap: 10px; justify-content: center;
+    margin-top: 14px; flex-wrap: wrap;
+  }
+  .btn {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+    padding: 8px 18px; border-radius: 999px;
+    cursor: pointer; font-size: 13px; font-family: var(--sans);
+    letter-spacing: 0.05em;
+    transition: all .25s ease;
+  }
+  .btn:hover { border-color: var(--green-700); color: var(--green-800); }
+  .btn.active { background: var(--green-800); border-color: var(--green-800); color: var(--cream); }
+
+  /* ─── DETAIL PANEL ─── */
+  .detail {
+    max-width: 1100px; margin: 22px auto 0; padding: 0 24px;
+  }
+  .detail-card {
+    background: var(--sand-2);
+    border: 1px solid var(--sand);
+    border-radius: 4px;
+    padding: 28px 32px;
+  }
+  .detail-card h3 {
+    font-size: 28px; margin: 0;
+    display: flex; align-items: baseline; gap: 14px;
+    color: var(--green-900);
+  }
+  .detail-card h3 .tag {
+    font-family: var(--sans); font-size: 11px;
+    color: var(--ink-soft); border: 1px solid var(--line);
+    padding: 3px 12px; border-radius: 999px;
+    text-transform: uppercase; letter-spacing: 0.15em;
+  }
+  .detail-card .desc { color: var(--ink-soft); margin: 12px 0 0; max-width: 760px; }
+  .quad {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 14px; margin-top: 22px;
+  }
+  .quad .item {
+    background: var(--cream);
+    border: 1px solid var(--sand);
+    border-radius: 4px;
+    padding: 14px 16px;
+  }
+  .quad .item strong {
+    display: block; margin-bottom: 6px;
+    font-family: var(--serif); font-size: 17px;
+    color: var(--green-800);
+  }
+  .quad .item span { font-size: 14px; color: var(--ink-soft); line-height: 1.55; }
+  @media (max-width: 900px) { .quad { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .quad { grid-template-columns: 1fr; } }
+
+  /* ─── CHANGES SECTION ─── */
+  .changes {
+    max-width: 1100px; margin: 60px auto 0; padding: 0 24px;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px;
+  }
+  .change {
+    background: var(--cream);
+    border: 1px solid var(--sand);
+    border-left: 4px solid var(--green-700);
+    padding: 22px 26px;
+    border-radius: 0 4px 4px 0;
+  }
+  .change.alt { border-left-color: var(--terra); }
+  .change h3 {
+    font-size: 22px; margin: 0 0 6px;
+    color: var(--green-900);
+  }
+  .change .pre {
+    text-transform: uppercase; letter-spacing: 0.2em;
+    font-size: 10px; color: var(--green-700); font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .change.alt .pre { color: var(--terra); }
+  .change p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+  .change ul { margin: 8px 0 0; padding-left: 18px; color: var(--ink-soft); font-size: 14px; }
+  .change ul li { margin: 4px 0; }
+  @media (max-width: 720px) { .changes { grid-template-columns: 1fr; } }
+
+  /* ─── ADJACENCIES ─── */
+  .adj-grid {
+    max-width: 1100px; margin: 30px auto 0; padding: 0 24px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+  }
+  .adj-card {
+    background: var(--cream);
+    border: 1px solid var(--sand);
+    padding: 18px 20px;
+    border-radius: 4px;
+    transition: transform .25s ease, border-color .25s ease;
+  }
+  .adj-card:hover { transform: translateY(-2px); border-color: var(--green-700); }
+  .adj-card .tag-status {
+    display: inline-block; font-size: 10px;
+    padding: 3px 10px; border-radius: 999px;
+    text-transform: uppercase; letter-spacing: 0.15em;
+    margin-bottom: 8px;
+  }
+  .tag-active   { background: var(--green-50); color: var(--green-800); }
+  .tag-paused   { background: var(--sand); color: var(--ink-soft); }
+  .tag-future   { background: #f5e9d8; color: var(--terra); }
+  .adj-card h4 { font-size: 20px; margin: 0 0 6px; color: var(--green-900); }
+  .adj-card p  { font-size: 13.5px; color: var(--ink-soft); margin: 0; line-height: 1.55; }
+  @media (max-width: 900px) { .adj-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .adj-grid { grid-template-columns: 1fr; } }
+
+  /* ─── MILESTONE ─── */
+  .milestone {
+    max-width: 1100px; margin: 70px auto 0; padding: 0 24px;
+  }
+  .milestone-card {
+    background: linear-gradient(135deg, var(--green-900) 0%, var(--green-800) 100%);
+    color: var(--cream);
+    padding: 50px 40px;
+    border-radius: 4px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .milestone-card::before, .milestone-card::after {
+    content: ""; position: absolute; width: 220px; height: 220px;
+    border-radius: 50%; opacity: 0.06; background: var(--cream);
+  }
+  .milestone-card::before { top: -80px; left: -80px; }
+  .milestone-card::after  { bottom: -80px; right: -80px; }
+  .milestone-card .date {
+    font-family: var(--serif); font-size: 84px; line-height: 1;
+    color: var(--cream);
+  }
+  .milestone-card .date em { color: #f3d9b5; }
+  .milestone-card .label {
+    text-transform: uppercase; letter-spacing: 0.3em;
+    font-size: 11px; opacity: 0.8; margin-top: 12px;
+  }
+  .milestone-card h3 {
+    font-size: 32px; margin: 14px 0 8px; color: var(--cream);
+  }
+  .milestone-card p { max-width: 560px; margin: 0 auto; opacity: 0.85; }
+
+  /* ─── PRINCIPLES ─── */
+  .principles {
+    max-width: 980px; margin: 60px auto 0; padding: 0 24px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .principle {
+    text-align: center; padding: 16px;
+  }
+  .principle .num {
+    font-family: var(--serif); font-size: 40px;
+    color: var(--terra); display: block; line-height: 1;
+  }
+  .principle h4 {
+    font-size: 18px; margin: 10px 0 6px; color: var(--green-900);
+  }
+  .principle p { font-size: 14px; color: var(--ink-soft); margin: 0; }
+  @media (max-width: 720px) { .principles { grid-template-columns: 1fr; } }
+
+  footer {
+    text-align: center; color: var(--muted);
+    padding: 60px 20px 30px; font-size: 12px;
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  footer .ornament-foot {
+    width: 40px; height: 1px; background: var(--line);
+    margin: 0 auto 18px;
+  }
+</style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="eyebrow">Reunião Geral · Allos</div>
+    <h1>O <em class="accent">Flywheel</em><br/>da Allos</h1>
+    <p class="lede">
+      Quatro pilares que se conectam numa roda. Quanto mais ela gira, mais a associação cresce —
+      e mais força sobra para acelerar as adjacências que carregam o lucro.
+    </p>
+    <div class="ornament"></div>
+  </header>
+
+  <!-- CONTEXTO -->
+  <section class="context">
+    <div class="card">
+      <h3>De onde veio</h3>
+      <p>Mentorias em São Paulo com <em>Modé</em> (Boticário) e <em>Sandrão</em> (HSM). Sandro pegou na mão e redesenhou a estrutura inteira com base no modelo de flywheel.</p>
+    </div>
+    <div class="card">
+      <h3>Por que muda</h3>
+      <p>O período experimental da Allos acabou. Pela primeira vez existe um <em>plano</em> e uma <em>estratégia</em>. A meta agora é <strong>acelerar o motor principal</strong>, não procurar atalhos pelas adjacências.</p>
+    </div>
+  </section>
+
+  <!-- LINEAR vs FLYWHEEL -->
+  <section class="section-head">
+    <div class="eyebrow">Mudança de modelo</div>
+    <h2>Do funil linear ao <em>círculo</em> que se acelera</h2>
+    <p>O modelo antigo (captação → venda → fim) sempre obrigava a recomeçar do zero. O flywheel, pelo contrário, gira: cada volta deixa a próxima mais fácil.</p>
+  </section>
+
+  <!-- THE FLYWHEEL DIAGRAM -->
+  <section class="stage">
+    <div class="wheel-wrap">
+      <svg class="wheel" viewBox="0 0 800 800" aria-label="Flywheel da Allos com adjacências">
+        <defs>
+          <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 z" fill="#a89e8c"/>
+          </marker>
+          <marker id="arrowgreen" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 z" fill="#1A7A6D"/>
+          </marker>
+        </defs>
+
+        <!-- Outer guide rings -->
+        <circle cx="400" cy="400" r="360" fill="none" stroke="#E8E2D7" stroke-width="1" stroke-dasharray="2 6"/>
+        <circle cx="400" cy="400" r="290" fill="none" stroke="#c4baa8" stroke-width="0.6"/>
+        <circle cx="400" cy="400" r="200" fill="none" stroke="#E8E2D7" stroke-width="1"/>
+
+        <!-- Ring text labels -->
+        <text class="ring-label">
+          <textPath href="#ringPath" startOffset="0%">adjacências  ·  segunda engrenagem  ·  margem alta  ·</textPath>
+        </text>
+        <path id="ringPath" d="M 400,400 m -355,0 a 355,355 0 1,1 710,0 a 355,355 0 1,1 -710,0" fill="none"/>
+
+        <!-- ===== OUTER ROTOR: Adjacências ===== -->
+        <g class="rotor-out spin" id="rotor-out">
+          <!-- 8 adjacências distributed around outer ring (r=340) -->
+          <!-- Editora -->
+          <g class="adj orbit-link">
+            <circle cx="400" cy="60" r="32" fill="#F0EBE3" stroke="#c4baa8" stroke-width="1"/>
+            <text class="adj-label" x="400" y="58">Editora</text>
+            <text class="adj-sub" x="400" y="72">livros · revista</text>
+          </g>
+          <!-- EXYO -->
+          <g class="adj orbit-link" transform="rotate(45 400 400)">
+            <circle cx="400" cy="60" r="32" fill="#F0EBE3" stroke="#c4baa8" stroke-width="1"/>
+            <g transform="rotate(-45 400 60)">
+              <text class="adj-label" x="400" y="58">EXYO</text>
+              <text class="adj-sub" x="400" y="72">simulador IA</text>
+            </g>
+          </g>
+          <!-- Prefeitura -->
+          <g class="adj orbit-link" transform="rotate(90 400 400)">
+            <circle cx="400" cy="60" r="32" fill="#F0EBE3" stroke="#c4baa8" stroke-width="1"/>
+            <g transform="rotate(-90 400 60)">
+              <text class="adj-label" x="400" y="58">Prefeitura</text>
+              <text class="adj-sub" x="400" y="72">paga as contas</text>
+            </g>
+          </g>
+          <!-- NR1 -->
+          <g class="adj orbit-link" transform="rotate(135 400 400)">
+            <circle cx="400" cy="60" r="32" fill="#F0EBE3" stroke="#c4baa8" stroke-width="1"/>
+            <g transform="rotate(-135 400 60)">
+              <text class="adj-label" x="400" y="58">NR1</text>
+              <text class="adj-sub" x="400" y="72">empresas</text>
+            </g>
+          </g>
+          <!-- Eventos -->
+          <g class="adj orbit-link" transform="rotate(180 400 400)">
+            <circle cx="400" cy="60" r="32" fill="#F0EBE3" stroke="#c4baa8" stroke-width="1"/>
+            <g transform="rotate(-180 400 60)">
+              <text class="adj-label" x="400" y="58">Eventos</text>
+              <text class="adj-sub" x="400" y="72">talkbeer · puc</text>
+            </g>
+          </g>
+          <!-- Self Therapy -->
+          <g class="adj orbit-link" transform="rotate(225 400 400)">
+            <circle cx="400" cy="60" r="32" fill="#F0EBE3" stroke="#c4baa8" stroke-width="1"/>
+            <g transform="rotate(-225 400 60)">
+              <text class="adj-label" x="400" y="58">Self Therapy</text>
+              <text class="adj-sub" x="400" y="72">setor · formação</text>
+            </g>
+          </g>
+          <!-- Clínica Premium -->
+          <g class="adj orbit-link" transform="rotate(270 400 400)">
+            <circle cx="400" cy="60" r="32" fill="#F0EBE3" stroke="#c4baa8" stroke-width="1"/>
+            <g transform="rotate(-270 400 60)">
+              <text class="adj-label" x="400" y="58">Clínica Allos</text>
+              <text class="adj-sub" x="400" y="72">premium</text>
+            </g>
+          </g>
+          <!-- Plataforma -->
+          <g class="adj orbit-link" transform="rotate(315 400 400)">
+            <circle cx="400" cy="60" r="32" fill="#F0EBE3" stroke="#c4baa8" stroke-width="1"/>
+            <g transform="rotate(-315 400 60)">
+              <text class="adj-label" x="400" y="58">Plataforma</text>
+              <text class="adj-sub" x="400" y="72">cursos · 90/10</text>
+            </g>
+          </g>
+        </g>
+
+        <!-- ===== MAIN ROTOR: 4 pillars ===== -->
+        <g class="rotor spin" id="rotor">
+          <!-- Subtle directional arcs between pillars -->
+          <g fill="none" stroke="#c4baa8" stroke-width="1.4" opacity="0.55">
+            <path d="M 400 196 A 204 204 0 0 1 604 400" marker-end="url(#arrowhead)"/>
+            <path d="M 604 400 A 204 204 0 0 1 400 604" marker-end="url(#arrowhead)"/>
+            <path d="M 400 604 A 204 204 0 0 1 196 400" marker-end="url(#arrowhead)"/>
+            <path d="M 196 400 A 204 204 0 0 1 400 196" marker-end="url(#arrowhead)"/>
+          </g>
+
+          <!-- Pillar: Alunos (top) -->
+          <g class="pillar" data-id="alunos">
+            <circle class="bg" cx="400" cy="200" r="84" fill="#247F73" stroke="#14564E" stroke-width="1.5"/>
+            <text class="pillar-label" x="400" y="198">Alunos</text>
+            <text class="pillar-sub"   x="400" y="218">grupos · cronograma</text>
+          </g>
+          <!-- Pillar: Associados (right) -->
+          <g class="pillar" data-id="associados">
+            <circle class="bg" cx="600" cy="400" r="84" fill="#1A7A6D" stroke="#14564E" stroke-width="1.5"/>
+            <text class="pillar-label" x="600" y="398">Associados</text>
+            <text class="pillar-sub"   x="600" y="418">psicólogos formados</text>
+          </g>
+          <!-- Pillar: Pacientes (bottom) -->
+          <g class="pillar" data-id="pacientes">
+            <circle class="bg" cx="400" cy="600" r="84" fill="#B85A40" stroke="#8a3f2d" stroke-width="1.5"/>
+            <text class="pillar-label" x="400" y="598">Pacientes</text>
+            <text class="pillar-sub"   x="400" y="618">clínica · receita</text>
+          </g>
+          <!-- Pillar: Divulgadores (left) -->
+          <g class="pillar" data-id="divulgadores">
+            <circle class="bg" cx="200" cy="400" r="84" fill="#5C8A82" stroke="#3d5c57" stroke-width="1.5"/>
+            <text class="pillar-label" x="200" y="398">Divulgadores</text>
+            <text class="pillar-sub"   x="200" y="418">marca · audiência</text>
+          </g>
+        </g>
+
+        <!-- Center core (static) -->
+        <g>
+          <circle cx="400" cy="400" r="98" fill="#FDFBF7" stroke="#c4baa8" stroke-width="1"/>
+          <circle cx="400" cy="400" r="86" fill="none" stroke="#E8E2D7" stroke-width="1"/>
+          <text x="400" y="388" text-anchor="middle" font-family="DM Serif Display, serif" font-size="28" fill="#14564E">Allos</text>
+          <text x="400" y="412" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#5C5C5C" letter-spacing="2.5">EFICIÊNCIA · QUALIDADE</text>
+          <text x="400" y="430" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-size="13" fill="#a89e8c">o copinho que enche</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <div class="controls">
+    <button class="btn active" id="spinBtn">⏸  pausar giro</button>
+    <button class="btn" id="resetBtn">limpar seleção</button>
+  </div>
+
+  <!-- DETAIL PANEL -->
+  <section class="detail">
+    <div class="detail-card" id="detail">
+      <h3 id="dTitle">Como a roda gira <span class="tag">clique num pilar</span></h3>
+      <p class="desc" id="dDesc">
+        O <em>divulgador</em> atrai <strong>alunos</strong>. Os alunos viram <strong>associados</strong> através do processo dos avaliados.
+        Os associados atendem <strong>pacientes</strong>. Os pacientes geram receita e indicações que financiam bolsas, formação e divulgação —
+        e a roda gira mais rápido. Cada pilar precisa de <em>incentivos, estrutura, proposta de valor e cultura</em> próprios.
+      </p>
+      <div class="quad" id="dGrid">
+        <div class="item"><strong>Incentivos</strong><span>Bolsas, supervisão paga, vagas na Clínica Allos premium, plataforma com 90% pra quem produz.</span></div>
+        <div class="item"><strong>Estrutura</strong><span>Cronograma 5, avaliados, supervisão, clínica escola, clínica premium, plataforma de cursos.</span></div>
+        <div class="item"><strong>Proposta de valor</strong><span>Formação prática gratuita, comunidade séria, marca pessoal viável, atendimento de qualidade acessível.</span></div>
+        <div class="item"><strong>Cultura</strong><span>Seriedade nos entregáveis, suor coletivo, foco no copinho antes de qualquer coisa.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 PRINCIPLES -->
+  <section class="section-head">
+    <div class="eyebrow">Os três pré-requisitos</div>
+    <h2>Quando as adjacências valem a pena</h2>
+  </section>
+  <section class="principles">
+    <div class="principle">
+      <span class="num">i.</span>
+      <h4>Eficiência operacional</h4>
+      <p>A clínica precisa girar bem antes de qualquer adjacência ser puxada.</p>
+    </div>
+    <div class="principle">
+      <span class="num">ii.</span>
+      <h4>Superávit de lideranças</h4>
+      <p>Só dá pra ligar nutrição, cell therapy etc. quando há mais associado bom do que coisa pra fazer.</p>
+    </div>
+    <div class="principle">
+      <span class="num">iii.</span>
+      <h4>Flywheel acelerado</h4>
+      <p>Sem o motor principal rodando, qualquer adjacência consome mais energia do que devolve.</p>
+    </div>
+  </section>
+
+  <!-- CONCRETE CHANGES -->
+  <section class="section-head">
+    <div class="eyebrow">O que muda na prática</div>
+    <h2>Mudanças concretas anunciadas</h2>
+    <p>Decisões que entram juntas, num atacado só, marcando o início do <em>Cronograma 5</em>.</p>
+  </section>
+  <section class="changes">
+    <div class="change">
+      <div class="pre">Estágio</div>
+      <h3>10h obrigatórias de divulgação</h3>
+      <p>O contrato de 30h sempre rodou na prática como 20h. A divisão era 10h clínica + 10h ensino/aprendizado, e a parte de setor virava "churrasqueira". Acabou.</p>
+      <ul>
+        <li>10h clínica — segue como sempre, com a mesma seriedade.</li>
+        <li>10h divulgação científica — agora obrigatórias, cobradas ativamente (3h efetivamente medidas).</li>
+        <li>Setor deixa de ser obrigatório pra quase todo mundo.</li>
+      </ul>
+    </div>
+    <div class="change alt">
+      <div class="pre">Aniversário · 3 anos</div>
+      <h3>Cronograma 5 estreia dia 5</h3>
+      <p>Dia 5 do mês que vem é o aniversário de 3 anos da Allos — a "data mística". Todas as mudanças que envolvem alunos entram num atacado só, pra todo mundo divulgar de uma vez.</p>
+      <ul>
+        <li>Reset do cronograma de grupos de estudo.</li>
+        <li>Choque coordenado pra trazer novos alunos.</li>
+        <li>Esforço coletivo concentrado pra dar tração inicial.</li>
+      </ul>
+    </div>
+    <div class="change">
+      <div class="pre">Plataforma</div>
+      <h3>Site + cursos com split 90/10</h3>
+      <p>Plataforma onde quem produz conteúdo (cursos, materiais) leva ~90% do que vende — o mesmo modelo da Hotmart. A Allos fica com ~10%, só pra pagar o roast do site.</p>
+      <ul>
+        <li>Conteúdo gratuito da Allos atrai público.</li>
+        <li>Esse público desce pro curso pago do divulgador.</li>
+        <li>Incentivo financeiro real para o pilar Divulgadores.</li>
+      </ul>
+    </div>
+    <div class="change alt">
+      <div class="pre">Clínica Allos premium</div>
+      <h3>Volta como prêmio de copinho</h3>
+      <p>Produto premium da clínica volta — e é, sobretudo, recompensa pra quem encheu o copinho ao longo do tempo. Mais valor por paciente, vaga reservada para quem contribuiu.</p>
+      <ul>
+        <li>Saída digna pra quem se formou e quer só atender.</li>
+        <li>Quem dá grupo / supervisiona ganha prioridade.</li>
+        <li>Troca-se supervisão por contribuição em divulgação.</li>
+      </ul>
+    </div>
+    <div class="change">
+      <div class="pre">Avaliados · entrada</div>
+      <h3>Estágio clínico sem barreira inicial</h3>
+      <p>Pessoa competente entra mesmo sem paciente pra atender — começa fazendo avaliação. Bolsa de entrada sempre pequena, com possibilidade de crescer.</p>
+      <ul>
+        <li>Foco em pegar gente do 1º e 2º período.</li>
+        <li>Construção de longo prazo no pipeline de associados.</li>
+        <li>Existência de alunos atrai divulgadores externos pela vitrine.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ADJACENCIES DETAIL -->
+  <section class="section-head">
+    <div class="eyebrow">Em órbita</div>
+    <h2>As adjacências da Allos</h2>
+    <p>A segunda engrenagem. Entram <em>limpas</em> em cima da base — a gente paga muito pouco com nossas ferramentas, e a margem entra quase inteira.</p>
+  </section>
+  <section class="adj-grid" id="adjacencias">
+    <div class="adj-card">
+      <span class="tag-status tag-active">ativa</span>
+      <h4>Prefeitura</h4>
+      <p>Hoje é quem segura as contas da Allos. Margem maior e entra limpa — as pessoas já estão saindo daqui pra atender lá.</p>
+    </div>
+    <div class="adj-card">
+      <span class="tag-status tag-active">ativa</span>
+      <h4>Editora</h4>
+      <p>Primeira tentativa do modelo de adjacência. Alunos já queriam fazer divulgação científica + setor de TI bem montado = livros saem com pouco custo extra. Revista também volta.</p>
+    </div>
+    <div class="adj-card">
+      <span class="tag-status tag-active">ativa</span>
+      <h4>EXYO</h4>
+      <p>Simulador de paciente com IA. Sai do modo "produto" e volta pra dentro do flywheel: aberto, gratuito, ferramenta pra atrair alunos. Mapa de habilidades + feedback automatizado.</p>
+    </div>
+    <div class="adj-card">
+      <span class="tag-status tag-active">ativa</span>
+      <h4>Clínica Allos premium</h4>
+      <p>Volta como produto premium e prêmio interno. Mais valor por paciente, prioridade pra quem contribuiu pro flywheel.</p>
+    </div>
+    <div class="adj-card">
+      <span class="tag-status tag-active">ativa</span>
+      <h4>Plataforma de cursos</h4>
+      <p>Site onde divulgadores publicam cursos pagos com split 90/10. Conteúdo da Allos atrai, curso do divulgador converte.</p>
+    </div>
+    <div class="adj-card">
+      <span class="tag-status tag-active">ativa</span>
+      <h4>Eventos & TalkBeer</h4>
+      <p>Presença presencial em faculdade. Volta à PUC depois das tretas. Descida ao Sul/Sudeste de carro, palestras coordenadas, contato com alunos de pós e graduação.</p>
+    </div>
+    <div class="adj-card">
+      <span class="tag-status tag-paused">levemente engavetado</span>
+      <h4>Pós-graduação</h4>
+      <p>Não vai dar tempo pra abril. Estrutura informal pra chamar professores primeiro, formaliza com o MEC depois. Foco menor, prioridade tá nos alunos.</p>
+    </div>
+    <div class="adj-card">
+      <span class="tag-status tag-future">aguardando superávit</span>
+      <h4>Nutrição</h4>
+      <p>Conselho do Modé na veia: só liga essa adjacência quando houver superávit de lideranças. Primeiro, mais associado do que coisa pra fazer.</p>
+    </div>
+    <div class="adj-card">
+      <span class="tag-status tag-future">aguardando superávit</span>
+      <h4>Medicina / Psiquiatria</h4>
+      <p>Já há médico dentro de casa. Com mais alunos vem a chance de chamar 2-3 psiquiatras informalmente — não pra ofertar serviço, pra abrir contatos.</p>
+    </div>
+    <div class="adj-card">
+      <span class="tag-status tag-paused">vivo, mas calado</span>
+      <h4>Self Therapy</h4>
+      <p>Nunca foi exatamente pra frente. Talvez retomado como entregável de setor / formação. Não é a hora de acelerar — fica vivo na cabeça, mas com a boca calada.</p>
+    </div>
+    <div class="adj-card">
+      <span class="tag-status tag-future">próxima reunião</span>
+      <h4>NR1 · Empresas</h4>
+      <p>Adjacência grande nunca trabalhada direito. Sinergia com Self Therapy, ponte pra prefeituras e empresas. Construção de proposta tipo Theodore Levitt.</p>
+    </div>
+    <div class="adj-card">
+      <span class="tag-status tag-paused">interconectada</span>
+      <h4>Neuro · EXYO</h4>
+      <p>Coisas já bem montadas que sustentam a posição da Allos hoje. Operam em segundo plano, conectadas com o resto da malha.</p>
+    </div>
+  </section>
+
+  <!-- MILESTONE -->
+  <section class="milestone">
+    <div class="milestone-card">
+      <div class="date">dia <em>5</em></div>
+      <div class="label">A data mística · 3 anos da Allos</div>
+      <h3>Início do Cronograma 5</h3>
+      <p>Reset coletivo. Mudanças entram num atacado só, todo mundo divulga junto. Daqui até lá: organizar, gravar, montar, escrever — recolher pra esse stock inicial. Depois a roda pega tração sozinha.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="ornament-foot"></div>
+    Allos · Reunião Geral · mapa do flywheel · transformando talentos em legado
+  </footer>
+
+<script>
+  const data = {
+    alunos: {
+      title: "Alunos",
+      desc: "Pilar que estava apagado e agora volta ao centro. No primeiro ano da Allos era ele que carregava tudo — vinha de uma tradição de grupos de estudo. Sem alunos circulando, todo o resto trava.",
+      grid: [
+        ["Incentivos", "Bolsas, certificação, oportunidade de virar associado, prática liberada gratuita."],
+        ["Estrutura", "Cronograma 5, grupos de estudo online + presencial em BH, plataforma, EXYO."],
+        ["Proposta de valor", "Formação prática gratuita, comunidade séria, possibilidade real de bolsa e carreira."],
+        ["Cultura", "Seriedade nos entregáveis, divulgação como obrigatória, prática liberada como promessa de 2 anos."]
+      ]
+    },
+    associados: {
+      title: "Associados",
+      desc: "Psicólogos formados que atendem, supervisionam e dão grupos. Saem dos próprios alunos via processo dos avaliados. Cada associado novo equivale a uma bolsa nova viável.",
+      grid: [
+        ["Incentivos", "Pacientes, supervisão paga, vaga na Clínica Allos premium, troca de supervisão por divulgação."],
+        ["Estrutura", "Avaliados como porta de entrada, supervisão estruturada, clínica escola + premium."],
+        ["Proposta de valor", "Carreira viável dentro da Allos, marca pessoal, infra que não atrapalha."],
+        ["Cultura", "Encher o copinho coletivo, atendimento bom o suficiente pra mais gente querer ser atendida aqui."]
+      ]
+    },
+    pacientes: {
+      title: "Pacientes",
+      desc: "Hoje é o pilar que mais gira sozinho. Qualidade do serviço acima da média, paciente indica paciente, zero marketing ativo. É de onde vem o dinheiro que sustenta o resto.",
+      grid: [
+        ["Incentivos", "Atendimento bom, preço justo, indicação fácil, opção premium pra quem quer."],
+        ["Estrutura", "Clínica escola (preço baixo) + Clínica Allos premium (preço de mercado)."],
+        ["Proposta de valor", "Qualidade que destoa do mercado, mesmo com a desorganização operacional."],
+        ["Cultura", "A gente atende bem o suficiente pra mais gente querer ser atendida — ponto."]
+      ]
+    },
+    divulgadores: {
+      title: "Divulgadores",
+      desc: "O quarto pilar — o que nunca existiu de verdade. Faltava incentivo: pagar pra alguém dar palestra ou montar Instagram não tinha retorno claro, e a pressão psicológica derrubava (ex.: Marcelo saiu por falta de estrutura).",
+      grid: [
+        ["Incentivos", "Plataforma com 90% pra quem produz, link da Allos no Instagram pessoal, marca pessoal apoiada."],
+        ["Estrutura", "Site novo, plataforma de cursos, suporte pra palestras presenciais, eventos coordenados."],
+        ["Proposta de valor", "Audiência, monetização própria, vitrine — sem precisar sair da Allos."],
+        ["Cultura", "Suor transformado em credibilidade, oportunidade pra quem entra, grana pra quem produz."]
+      ]
+    }
+  };
+
+  const dTitle = document.getElementById("dTitle");
+  const dDesc = document.getElementById("dDesc");
+  const dGrid = document.getElementById("dGrid");
+  const rotor = document.getElementById("rotor");
+  const rotorOut = document.getElementById("rotor-out");
+  const spinBtn = document.getElementById("spinBtn");
+  const resetBtn = document.getElementById("resetBtn");
+
+  const colors = {
+    alunos: "#247F73",
+    associados: "#1A7A6D",
+    pacientes: "#B85A40",
+    divulgadores: "#5C8A82"
+  };
+
+  function select(id) {
+    document.querySelectorAll(".pillar").forEach(p => p.classList.toggle("active", p.dataset.id === id));
+    const d = data[id]; if (!d) return;
+    const c = colors[id];
+    dTitle.innerHTML = `${d.title} <span class="tag" style="border-color:${c};color:${c}">pilar</span>`;
+    dTitle.style.color = c;
+    dDesc.textContent = d.desc;
+    dGrid.innerHTML = d.grid.map(([k,v]) =>
+      `<div class="item"><strong style="color:${c}">${k}</strong><span>${v}</span></div>`
+    ).join("");
+  }
+
+  document.querySelectorAll(".pillar").forEach(el =>
+    el.addEventListener("click", () => select(el.dataset.id))
+  );
+
+  document.querySelectorAll(".orbit-link").forEach(el =>
+    el.addEventListener("click", () => {
+      document.getElementById("adjacencias").scrollIntoView({ behavior: "smooth", block: "start" });
+    })
+  );
+
+  spinBtn.addEventListener("click", () => {
+    const spinning = rotor.classList.toggle("spin");
+    rotorOut.classList.toggle("spin");
+    spinBtn.classList.toggle("active", spinning);
+    spinBtn.textContent = spinning ? "⏸  pausar giro" : "▶  girar";
+  });
+
+  resetBtn.addEventListener("click", () => {
+    document.querySelectorAll(".pillar").forEach(p => p.classList.remove("active"));
+    dTitle.style.color = "";
+    dTitle.innerHTML = `Como a roda gira <span class="tag">clique num pilar</span>`;
+    dDesc.innerHTML = `O <em>divulgador</em> atrai <strong>alunos</strong>. Os alunos viram <strong>associados</strong> através do processo dos avaliados.
+      Os associados atendem <strong>pacientes</strong>. Os pacientes geram receita e indicações que financiam bolsas, formação e divulgação —
+      e a roda gira mais rápido. Cada pilar precisa de <em>incentivos, estrutura, proposta de valor e cultura</em> próprios.`;
+    dGrid.innerHTML = `
+      <div class="item"><strong style="color:#247F73">Incentivos</strong><span>Bolsas, supervisão paga, vagas na Clínica Allos premium, plataforma com 90% pra quem produz.</span></div>
+      <div class="item"><strong style="color:#247F73">Estrutura</strong><span>Cronograma 5, avaliados, supervisão, clínica escola, clínica premium, plataforma de cursos.</span></div>
+      <div class="item"><strong style="color:#247F73">Proposta de valor</strong><span>Formação prática gratuita, comunidade séria, marca pessoal viável, atendimento de qualidade acessível.</span></div>
+      <div class="item"><strong style="color:#247F73">Cultura</strong><span>Seriedade nos entregáveis, suor coletivo, foco no copinho antes de qualquer coisa.</span></div>`;
+  });
+</script>
+</body>
+</html>
