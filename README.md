@@ -1,6 +1,6 @@
 # Flywheel Allos
 
-Mapa mental interativo do flywheel da Associação Allos, baseado na transcrição da Reunião Geral. Pensado para ser incorporado em [allos.org.br](https://allos.org.br) posteriormente.
+Mapa mental interativo do flywheel da Associação Allos, baseado na transcrição da Reunião Geral.
 
 ## O que é
 
